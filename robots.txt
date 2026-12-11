@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow:
 
-Sitemap: https://godetailer.pl/sitemap.xml
+Sitemap: https://[DOMENA]/sitemap.xml

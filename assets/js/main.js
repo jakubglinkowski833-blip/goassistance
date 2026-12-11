@@ -35,25 +35,26 @@ document.querySelectorAll('.footer-year').forEach(el => {
   el.textContent = new Date().getFullYear();
 });
 
-// ===== GOOGLE REVIEW BADGE CONFIG =====
-// Zmień tu: ocenę, liczbę opinii i link do wizytówki Google
-var GD_GOOGLE = {
-  rating: '5,0',
-  count:  13,
-  url:    'https://share.google/qP0JS9nb4cgNEiUn7'
-};
-document.querySelectorAll('.google-badge').forEach(function (el) {
-  el.href = GD_GOOGLE.url;
-  var r = el.querySelector('.google-badge__rating');
-  var c = el.querySelector('.google-badge__count');
-  if (r) r.textContent = GD_GOOGLE.rating;
-  if (c) c.textContent = '· ' + GD_GOOGLE.count + ' opinii Google';
+// ===== MAPA GOOGLE W STOPCE – ładowana dopiero po kliknięciu „Pokaż mapę” =====
+// (do kliknięcia Google nie dostaje danych i nie zapisuje cookies – opisane w polityce, pkt 7)
+document.querySelectorAll('.js-map-load').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var box = btn.closest('[data-map-src]');
+    if (!box) return;
+    var f = document.createElement('iframe');
+    f.src = box.getAttribute('data-map-src').replace(/&amp;/g, '&');
+    f.title = box.getAttribute('data-map-title') || 'Mapa';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    box.replaceWith(f);
+  });
 });
 
-// ===== META PIXEL + ZGODA NA COOKIES =====
-// ID piksela z Meta Events Manager (same cyfry). Puste = piksel, baner
-// i przycisk „Ustawienia cookies” są wyłączone.
-var GD_META_PIXEL_ID = '1881996692798085';
+// ===== META PIXEL + ZGODA NA COOKIES (kod z GoDetailer – WYŁĄCZONY) =====
+// GoAssistance nie ma piksela: puste ID = piksel, baner i „Ustawienia cookies” są wyłączone.
+// Wpisanie ID wymaga też aktualizacji polityki prywatności (pkt 7), CSP w netlify.toml
+// i dodania przycisku „Ustawienia cookies” w stopce (jak w GoDetailer).
+var GD_META_PIXEL_ID = '';
 
 (function () {
   var ID = String(GD_META_PIXEL_ID || '').trim();

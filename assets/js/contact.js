@@ -1,47 +1,68 @@
-/* Contact form – Web3Forms submission with full validation + category switching */
+/* Formularz zgłoszenia GoAssistance – Web3Forms (na Gmail, adres nie jest na stronie)
+   + walidacja + „Wyślij moją lokalizację” (geolokalizacja przeglądarki → link do Google Maps) */
 (function () {
-  var form      = document.querySelector('#contact-form');
+  var form = document.querySelector('#contact-form');
   if (!form) return;
 
-  var successEl  = document.querySelector('.form-success');
-  var errorEl    = document.querySelector('.form-error');
-  var submitBtn  = form.querySelector('.form-submit');
-  var rodo       = form.querySelector('[name="rodo"]');
-  var rodoErr    = document.getElementById('rodo-error');
-  var autoFields = document.getElementById('auto-fields');
-  var mebleFields= document.getElementById('meble-fields');
-  var carInput   = document.getElementById('car');
-  var serviceInput = document.getElementById('service');
+  var successEl = document.querySelector('.form-success');
+  var errorEl   = document.querySelector('.form-error');
+  var submitBtn = form.querySelector('.form-submit');
+  var rodo      = form.querySelector('[name="regulamin"]');
+  var rodoErr   = document.getElementById('rodo-error');
+  var locInput  = document.getElementById('location');
+  var locErr    = document.getElementById('location-error');
+  var geoBtn    = document.getElementById('geo-btn');
+  var geoStatus = document.getElementById('geo-status');
+  var geoLink   = document.getElementById('geo-link');
+  var SUBMIT_LABEL = submitBtn.textContent;
 
-  // ── Category switching ──────────────────────────────────────────
-  function getCategory () {
-    var checked = form.querySelector('[name="kategoria_uslugi"]:checked');
-    return checked ? checked.value : 'Usługi samochodowe';
-  }
-
-  function applyCategory (cat) {
-    var isMeble = cat === 'Pranie tapicerki meblowej';
-    if (autoFields)  { autoFields.hidden  =  isMeble; }
-    if (mebleFields) { mebleFields.hidden  = !isMeble; }
-    if (carInput)    { carInput.required   = !isMeble; if (isMeble) carInput.value = ''; }
-    if (serviceInput){ serviceInput.required = !isMeble; }
-  }
-
-  form.querySelectorAll('[name="kategoria_uslugi"]').forEach(function (r) {
-    r.addEventListener('change', function () { applyCategory(getCategory()); });
-  });
-
-  // Pre-select category from URL param ?kategoria=meble
+  // ── Usługa z adresu: kontakt.html?usluga=odpalanie ────────────────
   try {
-    var params = new URLSearchParams(location.search);
-    if (params.get('kategoria') === 'meble') {
-      var mebleRadio = form.querySelector('[name="kategoria_uslugi"][value="Pranie tapicerki meblowej"]');
-      if (mebleRadio) { mebleRadio.checked = true; }
+    var u = new URLSearchParams(location.search).get('usluga');
+    var sel = document.getElementById('service');
+    if (u && sel) {
+      Array.prototype.forEach.call(sel.options, function (o) {
+        if (o.text.toLowerCase().indexOf(u.toLowerCase()) === 0) sel.value = o.value || o.text;
+      });
     }
   } catch (e) {}
-  applyCategory(getCategory());
 
-  // ── RODO ────────────────────────────────────────────────────────
+  // ── Geolokalizacja ────────────────────────────────────────────────
+  function setGeo(msg, cls, html) {
+    geoStatus.className = 'geo-status' + (cls ? ' ' + cls : '');
+    if (html) geoStatus.innerHTML = msg; else geoStatus.textContent = msg;
+  }
+
+  if (geoBtn) {
+    geoBtn.addEventListener('click', function () {
+      if (!('geolocation' in navigator)) {
+        setGeo('Ta przeglądarka nie udostępnia lokalizacji – wpisz adres ręcznie.', 'is-err');
+        return;
+      }
+      geoBtn.disabled = true;
+      setGeo('Pobieram lokalizację…');
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude.toFixed(6);
+        var lng = pos.coords.longitude.toFixed(6);
+        var acc = Math.round(pos.coords.accuracy || 0);
+        var url = 'https://www.google.com/maps?q=' + lat + ',' + lng;
+        geoLink.value = url + (acc ? ' (dokładność ok. ' + acc + ' m)' : '');
+        geoBtn.disabled = false;
+        setGeo('Lokalizacja dodana do zgłoszenia ✓ <a href="' + url + '" target="_blank" rel="noopener noreferrer">sprawdź na mapie</a>' +
+               (acc > 200 ? ' – dokładność tylko ok. ' + acc + ' m, dopisz też adres.' : ''), 'is-ok', true);
+        if (locErr) locErr.hidden = true;
+        if (locInput) locInput.setCustomValidity('');
+      }, function (err) {
+        geoBtn.disabled = false;
+        var msg = 'Nie udało się pobrać lokalizacji – wpisz adres ręcznie.';
+        if (err && err.code === 1) msg = 'Brak zgody na lokalizację. Zezwól na nią w przeglądarce albo wpisz adres ręcznie.';
+        if (err && err.code === 3) msg = 'Pobieranie lokalizacji trwało za długo – spróbuj ponownie albo wpisz adres.';
+        setGeo(msg, 'is-err');
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+    });
+  }
+
+  // ── Regulamin i lokalizacja – czyszczenie błędów ──────────────────
   if (rodo) {
     rodo.addEventListener('change', function () {
       rodo.setCustomValidity('');
@@ -49,18 +70,27 @@
       if (rodoErr) rodoErr.hidden = true;
     });
   }
+  if (locInput) {
+    locInput.addEventListener('input', function () {
+      locInput.setCustomValidity('');
+      if (locErr) locErr.hidden = true;
+    });
+  }
 
-  // ── Submit ──────────────────────────────────────────────────────
+  // ── Wysyłka ───────────────────────────────────────────────────────
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-
     if (form.querySelector('[name="_honey"]').value) return;
 
     if (rodo) {
-      rodo.setCustomValidity(rodo.checked ? '' : 'Zaznacz zgodę, aby wysłać zgłoszenie');
+      rodo.setCustomValidity(rodo.checked ? '' : 'Zaakceptuj regulamin, aby wysłać zgłoszenie');
       if (!rodo.checked) rodo.classList.add('is-invalid');
       if (rodoErr) rodoErr.hidden = rodo.checked;
     }
+    // lokalizacja: adres ALBO współrzędne z przycisku
+    var hasLoc = (locInput && locInput.value.trim()) || (geoLink && geoLink.value);
+    if (locInput) locInput.setCustomValidity(hasLoc ? '' : 'Wpisz adres albo użyj przycisku „Wyślij moją lokalizację”');
+    if (locErr) locErr.hidden = !!hasLoc;
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -70,30 +100,15 @@
     }
 
     var data = new FormData(form);
-
-    // Remove individual fur-qty values from FormData (they have no name attr, so nothing to delete)
-    // Build furniture summary when category is meble
-    if (getCategory() === 'Pranie tapicerki meblowej' && mebleFields) {
-      var lines = [];
-      mebleFields.querySelectorAll('.fur-qty').forEach(function (input) {
-        var qty = parseInt(input.value, 10);
-        if (qty > 0) {
-          lines.push(qty + ' × ' + (input.dataset.label || input.id));
-        }
-      });
-      data.append('meble_zamowienie', lines.length ? lines.join('\n') : '(brak wybranych pozycji)');
-      data.delete('car');
-      data.delete('service');
-    }
-
+    if (!data.get('lokalizacja_mapa')) data.set('lokalizacja_mapa', '(nie wysłano – tylko adres wpisany ręcznie)');
     var ts = new Intl.DateTimeFormat('pl-PL', {
       timeZone: 'Europe/Warsaw',
       year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
     }).format(new Date());
-    data.append('rodo_zgoda', 'TAK – zaznaczono ' + ts + ' (czas warszawski)');
+    data.set('regulamin', 'TAK – zaakceptowano ' + ts + ' (czas warszawski)');
 
-    submitBtn.disabled    = true;
+    submitBtn.disabled = true;
     submitBtn.textContent = 'Wysyłanie…';
     if (errorEl) errorEl.style.display = 'none';
 
@@ -101,18 +116,16 @@
       var res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
       var json = await res.json();
       if (json.success) {
-        // piksel Meta (tylko po zgodzie na cookies) – bez danych z formularza
-        if (window.gdTrack) window.gdTrack('Lead', { content_category: getCategory() });
         form.style.display = 'none';
         if (successEl) successEl.style.display = 'block';
       } else {
         throw new Error(json.message || 'Błąd wysyłania');
       }
     } catch (err) {
-      submitBtn.disabled    = false;
-      submitBtn.textContent = 'Zarezerwuj';
+      submitBtn.disabled = false;
+      submitBtn.textContent = SUBMIT_LABEL;
       if (errorEl) {
-        errorEl.textContent  = 'Wystąpił błąd. Proszę spróbować ponownie lub skontaktować się telefonicznie.';
+        errorEl.textContent = 'Wystąpił błąd. Spróbuj ponownie albo zadzwoń – to najszybsze.';
         errorEl.style.display = 'block';
       }
     }
