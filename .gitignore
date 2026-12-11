@@ -1,0 +1,35 @@
+# Oryginalne materialy - zdjeccia i dokumenty (nie ida do repo)
+materialy/
+
+# Lokalne skrypty przetwarzania (hardcoded sciezki lokalne)
+*.py
+
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Edytory
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Pliki tymczasowe
+*.tmp
+*.log
+*.bak
+
+# Blog: skrypt zdjęć wchodzi do repo, oryginały zdjęć nie
+!tools/blog/*.py
+content/blog/zdjecia/
