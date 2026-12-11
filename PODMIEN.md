@@ -23,7 +23,7 @@ Wyszukaj placeholder w całym folderze (VS Code: Ctrl+Shift+F) albo podmień od 
 | `[EMAIL]` | regulamin (§ 1, § 9, § 10), polityka (pkt 1 i 6) | adres e-mail do kontaktu w sprawach danych i reklamacji. Uwaga: w GoDetailer zasada była „żadnego e-maila na stronie” (spam) – rozważ osobny adres tylko do tych spraw |
 | `[DATA WEJŚCIA W ŻYCIE]` | regulamin – nagłówek | data publikacji regulaminu |
 | `[DATA]` | polityka – nagłówek | data publikacji polityki |
-| `[DO UZUPEŁNIENIA: kilka zdań o naszym zespole]` | `index.html` → O nas | 1–3 zdania o zespole (bez liczb, których nie da się potwierdzić) |
+| `[DO UZUPEŁNIENIA: kilka zdań o naszym zespole]` | `o-nas.html` (nagłówek strony) | 1–3 zdania o zespole (bez liczb, których nie da się potwierdzić) |
 
 ### 1.1. Podmiana jednym poleceniem (PowerShell, w folderze `goassistance`)
 
@@ -112,7 +112,7 @@ Tablice rejestracyjne i twarze rozmywaj (jak w GoDetailer).
 - [ ] **Mapa w stopce** – pokazuje okolice Krakowa (wyszukiwanie „Kraków, małopolskie”). Gdy założysz wizytówkę Google GoAssistance, podmień adres w `data-map-src` (wszystkie strony) na mapę wizytówki.
 - [ ] **Opinie** – sekcja usunięta (na Twoją prośbę). Wróci, gdy będą prawdziwe opinie.
 - [ ] **Usługi oznaczone `<!-- DO POTWIERDZENIA -->`**: wymiana akumulatora, ładowanie EV (karty na głównej, opisy w cenniku, regulamin § 2 i § 7), dowóz paliwa (rozliczenie), FAQ „Czy muszę czekać przy aucie?”.
-- [ ] **FAQ** z `[DO UZUPEŁNIENIA]`: „Co jeśli auto nie odpali?” (opłata), „Ile kosztuje dojazd?”; `[XX] l` w „Jakie paliwo przywozicie i ile?”. Zmieniając FAQ, popraw też schema `FAQPage` w `<head>` `index.html`.
+- [ ] **FAQ** z `[DO UZUPEŁNIENIA]`: „Co jeśli auto nie odpali?” (opłata), „Ile kosztuje dojazd?”; `[XX] l` w „Jakie paliwo przywozicie i ile?”. FAQ jest w `faq.html` (+ schema `FAQPage` w jej `<head>`), a pierwsze 4 pytania także na `index.html` – zmieniaj wszystkie miejsca.
 - [ ] **Cennik** – wiersz „Dojazd: [DO UZUPEŁNIENIA]”.
 
 ---

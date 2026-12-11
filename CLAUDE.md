@@ -25,10 +25,13 @@ Get-ChildItem *.html | ForEach-Object {
 ## Struktura
 
 - Statyczny HTML5/CSS3/vanilla JS, bez frameworków i narzędzi budowania.
-- Podstrony: `index.html` (hero, O nas + Jak działamy, usługi, galeria, przewaga, FAQ), `cennik.html`, `kontakt.html`,
+- Strona wielostronicowa (nie wizytówka – decyzja Kuby 12.12.2026). Podstrony: `index.html` (hero, jak działamy, usługi,
+  galeria, przewaga, 4 pytania FAQ – zajawki z linkami do podstron), `cennik.html`, `o-nas.html`, `faq.html`, `kontakt.html`,
   `regulamin.html`, `polityka-prywatnosci.html`, `404.html` (ścieżki od `/`, `noindex`, poza sitemap).
+- Menu i stopka linkują do podstron, nie do kotwic na stronie głównej. Nowa podstrona → menu i stopka we wszystkich plikach + `sitemap.xml`.
 - Menu, CTA ze stopki, stopka i pasek „Zadzwoń” są skopiowane w każdym pliku HTML – zmiany wprowadzaj we wszystkich.
-- FAQ: treść w `index.html` (sekcja `#faq`) **i** w schema `FAQPage` w `<head>` – zmieniając pytania, popraw oba miejsca.
+- FAQ: pełna lista w `faq.html` **i** w schema `FAQPage` w jej `<head>`; pierwsze 4 pytania także na `index.html`.
+  Zmieniając pytania, popraw wszystkie trzy miejsca.
 - Zdjęcia tymczasowe: `images/placeholders/` (Unsplash, opis w `PODMIEN.md`). Ikony/logo/OG: `assets/img/` – long-cache,
   więc podmieniając obrazek w `assets/img/`, nadaj mu nową nazwę pliku.
 
