@@ -11,7 +11,8 @@ Wpisane (decyzje Kuby 13.12.2026): telefon **727 707 513** (też WhatsApp i przy
 NIP **6812122015**, obszar **Kraków i okolice, A4, S7 i Zakopianka**, paliwo **do 10 l**, odpalanie **do 5 prób w cenie**,
 **dojazd wliczony w cenę** (jedna cena za usługę), bezinwazyjne otwieranie, bez ładowania EV, tekst „O nas”.
 Zasady cen (13.12.2026): paliwo – do ceny usługi **koszt paliwa wg potwierdzenia ze stacji**; akumulator – **cena akumulatora + nasza cena**;
-odwołanie po wyjeździe – **70% ustalonej ceny**; sytuacja inna niż opisana przez telefon (np. brak koła zapasowego) – **pełna ustalona cena**.
+odwołanie po wyjeździe – **70% ustalonej ceny**; sytuacja inna niż opisana przez telefon (np. brak koła zapasowego), przez którą nie da się wykonać usługi – **70% ustalonej ceny**.
+Czas oczekiwania na klienta przed naliczeniem opłaty: **15 minut**.
 W regulaminie i polityce: **Jakub Glinkowski** (jak w regulaminie GoDetailer), daty 13.12.2026.
 
 Zostało (wyszukaj w folderze – VS Code: Ctrl+Shift+F):
@@ -41,9 +42,8 @@ Daty (13.12.2026) zmień na dzień publikacji.
 
 | Miejsce | Stan | Do decyzji |
 |---|---|---|
-| regulamin § 6 ust. 3 | `[XX] minut` | ile czekacie na klienta, zanim naliczycie opłatę za odwołanie (70% ceny), gdy na miejscu nie ma ani auta, ani klienta |
 | regulamin § 3 ust. 5 | wpisane domyślnie: potwierdzenie umowy **SMS-em albo przez WhatsApp** | sprawdź, czy tak będziesz robić (przy umowie przez telefon to obowiązek) |
-| regulamin § 5 ust. 3 | wpisane (decyzja 13.12): sytuacja inna niż opisana przez klienta → **pełna ustalona cena** | warto, żeby prawnik sprawdził, czy zapis nie zostanie uznany za niedozwolony wobec konsumentów |
+| regulamin § 5 ust. 3 | wpisane (decyzja 13.12): sytuacja inna niż opisana przez klienta → **70% ustalonej ceny** | warto, żeby prawnik sprawdził zapisy o opłatach (§ 5 i § 6) |
 | regulamin § 7 ust. 4 | `<!-- DO POTWIERDZENIA -->` | wpisane: cena odpalania obejmuje do 5 prób i należy się także, gdy auto nie odpali |
 | regulamin § 7 ust. 5 | `<!-- DO POTWIERDZENIA -->` | wymiana akumulatora: cena akumulatora + nasza cena (decyzja 13.12); sprawdź BDO i opłatę depozytową |
 | regulamin § 10 ust. 2 | – | sprawdź z prawnikiem numerację: pilna naprawa to art. 38 ust. 1 **pkt 8**, usługa w pełni wykonana – **pkt 1** |
@@ -106,7 +106,7 @@ Tablice rejestracyjne i twarze rozmywaj (jak w GoDetailer).
 
 ## 7. Deploy (Netlify) – NIE publikować bez Twojej zgody
 
-1. Uzupełnij: `[DOMENA]`, ceny, `[ADRES]`, `[EMAIL]` i `[XX] minut` (regulamin § 6).
+1. Uzupełnij: `[DOMENA]`, ceny, `[ADRES]` i `[EMAIL]`.
 2. Utwórz prywatne repo na GitHubie (np. `goassistance`) i wypchnij: `git remote add origin …` → `git push -u origin main`.
 3. Netlify → Add new site → Import from GitHub → repo `goassistance`. Build command: puste, publish directory: `.` (jest w `netlify.toml`).
 4. Domena: kup `[DOMENA]` (wg wiki goassistance.pl wyglądała na wolną 8.12), w Netlify → Domain management dodaj ją i ustaw DNS u rejestratora; HTTPS włączy się automatycznie.

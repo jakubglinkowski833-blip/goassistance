@@ -57,7 +57,8 @@ Get-ChildItem *.html | ForEach-Object {
 - Zgoda w formularzu jak w GoDetailer: „Akceptuję regulamin i wyrażam zgodę na przetwarzanie… polityką prywatności GoAssistance” (pole `rodo` + `rodo_zgoda`).
 - Cena: jedna cena za usługę, bez osobnej opłaty za dojazd. Odpalanie: do 5 prób w cenie. Paliwo: do 10 l. Otwieranie: bezinwazyjne. Bez ładowania EV.
 - Doliczamy tylko: koszt paliwa wg potwierdzenia ze stacji (dowóz paliwa) i cenę akumulatora (wymiana akumulatora) – ceny w danych usług `price`/`opt`.
-  Odwołanie po wyjeździe: 70% ustalonej ceny. Sytuacja inna niż opisana przez telefon (np. brak zapasu): pełna ustalona cena.
+  Odwołanie po wyjeździe (lub brak auta i klienta przez 15 minut): 70% ustalonej ceny. Sytuacja inna niż opisana przez telefon
+  (np. brak zapasu), przez którą nie da się wykonać usługi: 70% ustalonej ceny.
 - Niepotwierdzone usługi/zdania oznaczone `<!-- DO POTWIERDZENIA -->`, braki w treści `[DO UZUPEŁNIENIA]`.
 - Opinii nie ma (sekcja usunięta na prośbę Kuby) – nie dodawaj zmyślonych.
 
