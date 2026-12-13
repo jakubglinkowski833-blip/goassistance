@@ -1695,3 +1695,6 @@ tr:hover td { background: rgba(243,243,240,0.7); }
   .nav__cta-num { display: none; }
   .nav__cta-txt { display: inline; }
 }
+
+/* dopisek przy cenie w opisach usług (np. „+ koszt paliwa”) */
+.special-card__price span { font-family: var(--font); font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }

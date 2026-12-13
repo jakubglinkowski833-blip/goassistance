@@ -56,6 +56,8 @@ Get-ChildItem *.html | ForEach-Object {
   miejsca „na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych”, „dojazd jest wliczony w cenę”.
 - Zgoda w formularzu jak w GoDetailer: „Akceptuję regulamin i wyrażam zgodę na przetwarzanie… polityką prywatności GoAssistance” (pole `rodo` + `rodo_zgoda`).
 - Cena: jedna cena za usługę, bez osobnej opłaty za dojazd. Odpalanie: do 5 prób w cenie. Paliwo: do 10 l. Otwieranie: bezinwazyjne. Bez ładowania EV.
+- Doliczamy tylko: koszt paliwa wg potwierdzenia ze stacji (dowóz paliwa) i cenę akumulatora (wymiana akumulatora) – ceny w danych usług `price`/`opt`.
+  Odwołanie po wyjeździe: 70% ustalonej ceny. Sytuacja inna niż opisana przez telefon (np. brak zapasu): pełna ustalona cena.
 - Niepotwierdzone usługi/zdania oznaczone `<!-- DO POTWIERDZENIA -->`, braki w treści `[DO UZUPEŁNIENIA]`.
 - Opinii nie ma (sekcja usunięta na prośbę Kuby) – nie dodawaj zmyślonych.
 
