@@ -1544,9 +1544,7 @@ tr:hover td { background: rgba(243,243,240,0.7); }
 .svc-note strong { color: var(--text); font-weight: 500; }
 .pkg-card.featured .svc-note, .pkg-card.featured .pkg-card__desc { color: rgba(255,255,255,0.72); }
 .pkg-card.featured .svc-note strong { color: #fff; }
-.packages-preview--7 .pkg-card { padding: 30px 26px 26px; }
-@media (min-width: 1101px) { .packages-preview--7 { grid-template-columns: repeat(4, 1fr); gap: 16px; } .packages-preview--7 .pkg-card { padding: 28px 22px 22px; } }
-@media (min-width: 901px) and (max-width: 1100px) { .packages-preview--7 { grid-template-columns: repeat(2, 1fr); } }
+.packages-preview--6 .pkg-card { padding: 30px 26px 26px; }   /* 6 usług: 3 + 3 */
 .pkg-card .btn svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* FAQ – rozwijane pytania */

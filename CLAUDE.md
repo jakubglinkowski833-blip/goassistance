@@ -48,8 +48,11 @@ Get-ChildItem *.html | ForEach-Object {
 
 ## Treści
 
-- Telefon: `[NUMER]` (href `tel:+48NUMER`, WhatsApp `https://wa.me/48NUMER`), domena `[DOMENA]`, godziny `[GODZINY PRACY]`.
-- Piszemy jako firma („my”). Bez wymyślonych liczb, opinii, lat doświadczenia. Bez „24/7”, dopóki Kuba nie potwierdzi.
+- Telefon: 727 707 513 (`tel:+48727707513`, WhatsApp `https://wa.me/48727707513`) – ten sam co GoDetailer. Godziny: 24/7.
+  Obszar: Kraków i okolice, A4, S7, Zakopianka. NIP 6812122015 (jak GoDetailer). Domena: `[DOMENA]`.
+- Nie piszemy „mobilna pomoc drogowa” – tylko „pomoc drogowa” (decyzja Kuby 13.12.2026).
+- Piszemy jako firma („my”). Bez wymyślonych liczb, opinii, lat doświadczenia.
+- Cena: jedna cena za usługę, bez osobnej opłaty za dojazd. Odpalanie: do 5 prób w cenie. Paliwo: do 10 l. Otwieranie: bezinwazyjne. Bez ładowania EV.
 - Niepotwierdzone usługi/zdania oznaczone `<!-- DO POTWIERDZENIA -->`, braki w treści `[DO UZUPEŁNIENIA]`.
 - Opinii nie ma (sekcja usunięta na prośbę Kuby) – nie dodawaj zmyślonych.
 
