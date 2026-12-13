@@ -13,25 +13,16 @@ NIP **6812122015**, obszar **Kraków i okolice, A4, S7 i Zakopianka**, paliwo **
 Zasady cen (13.12.2026): paliwo – do ceny usługi **koszt paliwa wg potwierdzenia ze stacji**; akumulator – **cena akumulatora + nasza cena**;
 odwołanie po wyjeździe – **70% ustalonej ceny**; sytuacja inna niż opisana przez telefon (np. brak koła zapasowego), przez którą nie da się wykonać usługi – **70% ustalonej ceny**.
 Czas oczekiwania na klienta przed naliczeniem opłaty: **15 minut**.
+Domena: **goassistance.pl** (kupiona 13.12.2026 w cyber_Folks) – wpisana we wszystkich plikach.
+Ceny (13.12.2026): odpalanie **od 100 zł**, dowóz paliwa **od 150 zł + koszt paliwa**, otwieranie **od 180 zł**, wymiana koła **od 120 zł**, wymiana żarówki **od 70 zł**, wymiana akumulatora **od 130 zł + cena akumulatora** (usługa potwierdzona 13.12.2026).
 W regulaminie i polityce: **Jakub Glinkowski** (jak w regulaminie GoDetailer), daty 13.12.2026.
 
 Zostało (wyszukaj w folderze – VS Code: Ctrl+Shift+F):
 
 | Placeholder | Gdzie | Co wpisać |
 |---|---|---|
-| `[DOMENA]` | canonical, og:url, og:image, schema, `sitemap.xml`, `robots.txt`, regulamin | np. `goassistance.pl` (bez `https://` i bez `/` na końcu) – polecenie niżej |
-| `od XX zł` | karty usług (`index.html`), tabela i opisy (`cennik.html`), lista usług w formularzu (`kontakt.html`) | ceny „od” dla 6 usług |
 | `[ADRES]` | regulamin (§ 1, § 9, § 10), polityka pkt 1 | adres do korespondencji i reklamacji (dla konsumentów to wymagana informacja) |
 | `[EMAIL]` | regulamin (§ 1, § 9, § 10), polityka (pkt 1 i 6) | e-mail do spraw danych, reklamacji i odstąpienia. W GoDetailer zasada „żadnego e-maila na stronie” (spam) – rozważ osobny adres |
-
-### Podmiana domeny jednym poleceniem (PowerShell, w folderze `goassistance`)
-
-```powershell
-Get-ChildItem -Recurse -Include *.html,*.xml,*.txt | ForEach-Object {
-  $t = Get-Content $_ -Raw -Encoding UTF8
-  Set-Content $_ $t.Replace('[DOMENA]', 'goassistance.pl') -Encoding UTF8 -NoNewline
-}
-```
 
 ---
 
@@ -45,7 +36,7 @@ Daty (13.12.2026) zmień na dzień publikacji.
 | regulamin § 3 ust. 5 | wpisane domyślnie: potwierdzenie umowy **SMS-em albo przez WhatsApp** | sprawdź, czy tak będziesz robić (przy umowie przez telefon to obowiązek) |
 | regulamin § 5 ust. 3 | wpisane (decyzja 13.12): sytuacja inna niż opisana przez klienta → **70% ustalonej ceny** | warto, żeby prawnik sprawdził zapisy o opłatach (§ 5 i § 6) |
 | regulamin § 7 ust. 4 | `<!-- DO POTWIERDZENIA -->` | wpisane: cena odpalania obejmuje do 5 prób i należy się także, gdy auto nie odpali |
-| regulamin § 7 ust. 5 | `<!-- DO POTWIERDZENIA -->` | wymiana akumulatora: cena akumulatora + nasza cena (decyzja 13.12); sprawdź BDO i opłatę depozytową |
+| regulamin § 7 ust. 5 | usługa potwierdzona 13.12.2026 | wymiana akumulatora: cena akumulatora + nasza cena (decyzja 13.12); przed pierwszą wymianą sprawdź BDO i opłatę depozytową |
 | regulamin § 10 ust. 2 | – | sprawdź z prawnikiem numerację: pilna naprawa to art. 38 ust. 1 **pkt 8**, usługa w pełni wykonana – **pkt 1** |
 | polityka pkt 5 | wpisane jak w GoDetailer: wszystkie zgłoszenia max 3 lata od ostatniego kontaktu | – |
 
@@ -90,7 +81,7 @@ Tablice rejestracyjne i twarze rozmywaj (jak w GoDetailer).
 - [ ] **Brak Facebooka/Instagrama** – w GoDetailer były ikony; dodaj, gdy GoAssistance będzie miało profile.
 - [ ] **Mapa w stopce** – pokazuje okolice Krakowa (wyszukiwanie „Kraków, małopolskie”). Gdy założysz wizytówkę Google GoAssistance, podmień adres w `data-map-src` (wszystkie strony) na mapę wizytówki.
 - [ ] **Opinie** – sekcja usunięta (na Twoją prośbę). Wróci, gdy będą prawdziwe opinie.
-- [ ] **Oznaczone `<!-- DO POTWIERDZENIA -->`**: wymiana akumulatora (karta na głównej, opis w cenniku, regulamin § 2 i § 7), dowóz paliwa (rozliczenie), odpalanie – opłata przy nieudanych 5 próbach (regulamin § 7 ust. 4), FAQ „Czy muszę czekać przy aucie?”. Ładowanie EV usunięte (13.12).
+- [ ] **Oznaczone `<!-- DO POTWIERDZENIA -->`**: dowóz paliwa (rozliczenie), odpalanie – opłata przy nieudanych 5 próbach (regulamin § 7 ust. 4), FAQ „Czy muszę czekać przy aucie?”. Ładowanie EV usunięte (13.12).
 - [ ] **FAQ** jest w `faq.html` (+ schema `FAQPage` w jej `<head>`), a pierwsze 4 pytania także na `index.html` – zmieniając FAQ, popraw wszystkie miejsca.
 
 ---
@@ -106,8 +97,8 @@ Tablice rejestracyjne i twarze rozmywaj (jak w GoDetailer).
 
 ## 7. Deploy (Netlify) – NIE publikować bez Twojej zgody
 
-1. Uzupełnij: `[DOMENA]`, ceny, `[ADRES]` i `[EMAIL]`.
+1. Uzupełnij: `[ADRES]` i `[EMAIL]` (domena i ceny wpisane 13.12.2026).
 2. Utwórz prywatne repo na GitHubie (np. `goassistance`) i wypchnij: `git remote add origin …` → `git push -u origin main`.
 3. Netlify → Add new site → Import from GitHub → repo `goassistance`. Build command: puste, publish directory: `.` (jest w `netlify.toml`).
-4. Domena: kup `[DOMENA]` (wg wiki goassistance.pl wyglądała na wolną 8.12), w Netlify → Domain management dodaj ją i ustaw DNS u rejestratora; HTTPS włączy się automatycznie.
-5. Po publikacji: test formularza, przycisku lokalizacji, `https://[DOMENA]/PODMIEN.md` i `/CLAUDE.md` → mają dawać 404; dodaj stronę do Google Search Console i wyślij `sitemap.xml`.
+4. Domena **goassistance.pl** kupiona w cyber_Folks (13.12.2026): w Netlify → Domain management dodaj ją i ustaw DNS w panelu cyber_Folks; HTTPS włączy się automatycznie.
+5. Po publikacji: test formularza, przycisku lokalizacji, `https://goassistance.pl/PODMIEN.md` i `/CLAUDE.md` → mają dawać 404; dodaj stronę do Google Search Console i wyślij `sitemap.xml`.

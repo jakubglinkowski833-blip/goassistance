@@ -49,12 +49,13 @@ Get-ChildItem *.html | ForEach-Object {
 ## Treści
 
 - Telefon: 727 707 513 (`tel:+48727707513`, WhatsApp `https://wa.me/48727707513`) – ten sam co GoDetailer. Godziny: 24/7.
-  Obszar: Kraków i okolice, A4, S7, Zakopianka. NIP 6812122015 (jak GoDetailer). Domena: `[DOMENA]`.
+  Obszar: Kraków i okolice, A4, S7, Zakopianka. NIP 6812122015 (jak GoDetailer). Domena: goassistance.pl (kupiona 13.12.2026 w cyber_Folks).
 - Nie piszemy „mobilna pomoc drogowa” – tylko „pomoc drogowa” (decyzja Kuby 13.12.2026).
 - Piszemy jako firma („my”). Bez wymyślonych liczb, opinii, lat doświadczenia.
 - Jedno brzmienie wszędzie: obszar „Kraków i okolice, A4, S7 i Zakopianka”, godziny „całodobowo – 24/7”,
   miejsca „na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych”, „dojazd jest wliczony w cenę”.
 - Zgoda w formularzu jak w GoDetailer: „Akceptuję regulamin i wyrażam zgodę na przetwarzanie… polityką prywatności GoAssistance” (pole `rodo` + `rodo_zgoda`).
+- Ceny (13.12.2026): odpalanie od 100 zł, dowóz paliwa od 150 zł + koszt paliwa, otwieranie od 180 zł, wymiana koła od 120 zł, wymiana żarówki od 70 zł, wymiana akumulatora od 130 zł + cena akumulatora (usługa potwierdzona 13.12.2026). Te same ceny są w grafikach (`Desktop\Go Group\GoAssistance\grafiki meta\_szablon\content.json`) – zmieniając je, popraw oba miejsca.
 - Cena: jedna cena za usługę, bez osobnej opłaty za dojazd. Odpalanie: do 5 prób w cenie. Paliwo: do 10 l. Otwieranie: bezinwazyjne. Bez ładowania EV.
 - Doliczamy tylko: koszt paliwa wg potwierdzenia ze stacji (dowóz paliwa) i cenę akumulatora (wymiana akumulatora) – ceny w danych usług `price`/`opt`.
   Odwołanie po wyjeździe (lub brak auta i klienta przez 15 minut): 70% ustalonej ceny. Sytuacja inna niż opisana przez telefon

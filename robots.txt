@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow:
 
-Sitemap: https://[DOMENA]/sitemap.xml
+Sitemap: https://goassistance.pl/sitemap.xml
