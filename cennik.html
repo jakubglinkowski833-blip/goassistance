@@ -29,7 +29,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon-180.png">
 
   <link rel="canonical" href="https://[DOMENA]/cennik.html">
-  <link rel="stylesheet" href="assets/css/style.css?v=2026121301">
+  <link rel="stylesheet" href="assets/css/style.css?v=2026121302">
 </head>
 <body>
 
@@ -45,7 +45,7 @@
       <li><a href="o-nas.html">O nas</a></li>
       <li><a href="faq.html">FAQ</a></li>
       <li><a href="kontakt.html">Kontakt</a></li>
-      <li><a href="tel:+48727707513" class="btn btn-primary nav__cta">Zadzwoń</a></li>
+      <li><a href="tel:+48727707513" class="btn btn-primary nav__cta" aria-label="Zadzwoń: 727 707 513"><span class="nav__cta-num">727 707 513</span><span class="nav__cta-txt">Zadzwoń</span></a></li>
     </ul>
     <button class="nav__hamburger" id="hamburger" aria-label="Otwórz menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -88,7 +88,7 @@
         </table>
       </div>
       <div class="price-note">
-        <strong>Ważne:</strong> ceny są orientacyjne. Nie doliczamy osobno dojazdu – ustalamy jedną cenę za usługę, przez telefon, przed wyjazdem. Płacisz po wykonaniu usługi: gotówką, BLIK-iem albo przelewem.
+        <strong>Ważne:</strong> ceny są orientacyjne. Dojazd jest wliczony w cenę – ustalamy jedną cenę za usługę i podajemy ją przez telefon, zanim wyjedziemy. Płacisz po wykonaniu usługi: gotówką, BLIK-iem albo przelewem.
       </div>
     </section>
 
@@ -142,7 +142,7 @@
         </div>
         <div class="info-card">
           <h3>Obszar działania</h3>
-          <p>Kraków i okolice, autostrada A4, S7 i Zakopianka. Dojedziemy też na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych.</p>
+          <p>Kraków i okolice, autostrada A4, droga ekspresowa S7 i Zakopianka. Dojedziemy też na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych.</p>
         </div>
         <div class="info-card">
           <h3>Godziny pracy</h3>
@@ -157,7 +157,7 @@
         <div class="b2b__text">
           <span class="section-label">Nasza przewaga</span>
           <h2>Dojedziemy tam, gdzie laweta nie wjedzie</h2>
-          <p>Jeździmy samochodem osobowym, więc wjedziemy na ciasne osiedla i do garaży podziemnych i wielopoziomowych.</p>
+          <p>Działamy także w trudno dostępnych miejscach. Jeździmy samochodem osobowym, a nie lawetą, więc dojedziemy na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych.</p>
         </div>
         <div class="b2b__action">
           <a href="tel:+48727707513" class="btn btn-primary btn-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>Zadzwoń</span> <span class="btn-call__num">727 707 513</span></a>
@@ -174,7 +174,7 @@
     <div class="footer-cta__grid">
       <div class="footer-cta__box">
         <h2>Auto nie odpala? Zadzwoń, przyjedziemy.</h2>
-        <p>Rozładowany akumulator, pusty bak, zatrzaśnięte kluczyki albo złapana guma – opisz problem przez telefon, a podamy cenę i orientacyjny czas dojazdu.</p>
+        <p>Rozładowany akumulator, pusty bak, zatrzaśnięte kluczyki albo złapana guma – opisz problem przez telefon, a podamy cenę i orientacyjny czas dojazdu. Odbieramy całodobowo – 24/7.</p>
         <a href="tel:+48727707513" class="btn footer-cta__btn">Zadzwoń: 727 707 513
           <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
         </a>
@@ -182,9 +182,9 @@
       <div class="footer-cta__map">
         <!-- Mapa Google ładuje się dopiero po kliknięciu (do tego czasu Google nie dostaje danych ani nie zapisuje cookies) -->
         <div class="map-consent" data-map-src="https://maps.google.com/maps?q=Krak%C3%B3w%2C%20ma%C5%82opolskie&amp;z=9&amp;hl=pl&amp;output=embed" data-map-title="Mapa – obszar działania GoAssistance: Kraków i okolice">
-          <strong>Kraków i okolice, A4, S7 i Zakopianka</strong>
+          <h2 class="map-consent__title">Kraków i okolice<br>A4, S7 i Zakopianka</h2>
           <p>Po kliknięciu wyświetlimy mapę Google. Google może wtedy zapisać pliki cookies – szczegóły w <a href="polityka-prywatnosci.html#mapa">polityce prywatności</a>.</p>
-          <button type="button" class="btn btn-outline js-map-load">Pokaż mapę</button>
+          <button type="button" class="btn btn-outline map-consent__btn js-map-load">Pokaż mapę</button>
         </div>
       </div>
     </div>
@@ -233,8 +233,8 @@
         <ul class="footer__list footer__list--contact">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span><strong>Telefon:</strong> <a href="tel:+48727707513">727 707 513</a></span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span><strong>WhatsApp:</strong> <a href="https://wa.me/48727707513" target="_blank" rel="noopener noreferrer">napisz do nas</a></span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></svg><span><strong>Godziny:</strong> całodobowo, 24/7</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Kraków i okolice, A4, S7 oraz Zakopianka</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></svg><span><strong>Godziny:</strong> całodobowo – 24/7</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg><span>Kraków i okolice, A4, S7 i Zakopianka</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10z"/></svg><span><a href="kontakt.html">Formularz zgłoszenia online</a></span></li>
         </ul>
       </div>
@@ -256,6 +256,6 @@
   <a href="https://wa.me/48727707513" class="call-bar__wa" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 </div>
 
-<script src="assets/js/main.js?v=2026121301" defer></script>
+<script src="assets/js/main.js?v=2026121302" defer></script>
 </body>
 </html>

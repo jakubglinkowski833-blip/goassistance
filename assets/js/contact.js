@@ -7,7 +7,7 @@
   var successEl = document.querySelector('.form-success');
   var errorEl   = document.querySelector('.form-error');
   var submitBtn = form.querySelector('.form-submit');
-  var rodo      = form.querySelector('[name="regulamin"]');
+  var rodo      = form.querySelector('[name="rodo"]');
   var rodoErr   = document.getElementById('rodo-error');
   var locInput  = document.getElementById('location');
   var locErr    = document.getElementById('location-error');
@@ -62,7 +62,7 @@
     });
   }
 
-  // ── Regulamin i lokalizacja – czyszczenie błędów ──────────────────
+  // ── Zgoda (regulamin + dane) i lokalizacja – czyszczenie błędów ──────────────────
   if (rodo) {
     rodo.addEventListener('change', function () {
       rodo.setCustomValidity('');
@@ -83,7 +83,7 @@
     if (form.querySelector('[name="_honey"]').value) return;
 
     if (rodo) {
-      rodo.setCustomValidity(rodo.checked ? '' : 'Zaakceptuj regulamin, aby wysłać zgłoszenie');
+      rodo.setCustomValidity(rodo.checked ? '' : 'Zaznacz zgodę, aby wysłać zgłoszenie');
       if (!rodo.checked) rodo.classList.add('is-invalid');
       if (rodoErr) rodoErr.hidden = rodo.checked;
     }
@@ -106,7 +106,7 @@
       year: 'numeric', month: '2-digit', day: '2-digit',
       hour: '2-digit', minute: '2-digit', second: '2-digit'
     }).format(new Date());
-    data.set('regulamin', 'TAK – zaakceptowano ' + ts + ' (czas warszawski)');
+    data.append('rodo_zgoda', 'TAK – zaznaczono (regulamin + zgoda na przetwarzanie danych) ' + ts + ' (czas warszawski)');
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Wysyłanie…';

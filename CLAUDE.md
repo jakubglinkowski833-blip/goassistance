@@ -52,6 +52,9 @@ Get-ChildItem *.html | ForEach-Object {
   Obszar: Kraków i okolice, A4, S7, Zakopianka. NIP 6812122015 (jak GoDetailer). Domena: `[DOMENA]`.
 - Nie piszemy „mobilna pomoc drogowa” – tylko „pomoc drogowa” (decyzja Kuby 13.12.2026).
 - Piszemy jako firma („my”). Bez wymyślonych liczb, opinii, lat doświadczenia.
+- Jedno brzmienie wszędzie: obszar „Kraków i okolice, A4, S7 i Zakopianka”, godziny „całodobowo – 24/7”,
+  miejsca „na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych”, „dojazd jest wliczony w cenę”.
+- Zgoda w formularzu jak w GoDetailer: „Akceptuję regulamin i wyrażam zgodę na przetwarzanie… polityką prywatności GoAssistance” (pole `rodo` + `rodo_zgoda`).
 - Cena: jedna cena za usługę, bez osobnej opłaty za dojazd. Odpalanie: do 5 prób w cenie. Paliwo: do 10 l. Otwieranie: bezinwazyjne. Bez ładowania EV.
 - Niepotwierdzone usługi/zdania oznaczone `<!-- DO POTWIERDZENIA -->`, braki w treści `[DO UZUPEŁNIENIA]`.
 - Opinii nie ma (sekcja usunięta na prośbę Kuby) – nie dodawaj zmyślonych.
@@ -62,6 +65,12 @@ Get-ChildItem *.html | ForEach-Object {
   Dodając jakiekolwiek narzędzie śledzące: baner zgody + aktualizacja polityki (pkt 4 i 7) + CSP w `netlify.toml`.
 - Mapa Google w stopce ładuje się dopiero po kliknięciu „Pokaż mapę” (`.js-map-load` w `main.js`).
 - Geolokalizacja (`contact.js`) wymaga HTTPS i `geolocation=(self)` w `Permissions-Policy` (`netlify.toml`).
+
+## Podgląd lokalny
+
+- `python -m http.server` pozwala przeglądarce trzymać stare HTML w pamięci – po zmianach widać starą wersję.
+  Do podglądu używaj serwera z nagłówkiem `Cache-Control: no-store` albo odświeżaj z Ctrl+F5.
+- Przycisk w menu pokazuje numer (≥1241 px) albo „Zadzwoń” (901–1240 px) – klasy `.nav__cta-num` / `.nav__cta-txt`.
 
 ## Deploy
 
