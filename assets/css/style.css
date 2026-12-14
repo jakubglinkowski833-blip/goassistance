@@ -1699,3 +1699,13 @@ tr:hover td { background: rgba(243,243,240,0.7); }
 
 /* dopisek przy cenie w opisach usług (np. „+ koszt paliwa”) */
 .special-card__price span { font-family: var(--font); font-size: 0.9rem; font-weight: 400; color: var(--text-muted); }
+
+/* dopisek przy cenie („+ cena akumulatora”) łamie się w całości do nowej linii, nie po słowie */
+.pkg-card__price span, .special-card__price span { display: inline-block; white-space: nowrap; }
+/* numer telefonu w przyciskach nigdy nie dzieli się na dwie linie */
+.btn-call__num, .call-bar__tel, .footer-cta__btn { white-space: nowrap; }
+/* przycisk „Zadzwoń” w wąskiej karcie na stronie kontaktu */
+.contact-card .btn-call { --cut: 12px; width: 100%; padding: 15px calc(16px + var(--cut)); font-size: 1rem; gap: 8px; }
+.contact-card .btn-call svg { width: 19px; height: 19px; }
+/* przyciski „Zadzwoń: numer” w kartach usług – zawsze w jednej linii */
+.packages-preview--6 .pkg-card > .btn { white-space: nowrap; padding: 15px 12px; font-size: clamp(0.9rem, 1.25vw, 1rem); }
