@@ -93,6 +93,10 @@ Get-ChildItem *.html | ForEach-Object {
   Do podglądu używaj serwera z nagłówkiem `Cache-Control: no-store` albo odświeżaj z Ctrl+F5.
 - Przycisk w menu pokazuje numer (≥1241 px) albo „Zadzwoń” (901–1240 px) – klasy `.nav__cta-num` / `.nav__cta-txt`.
 
+## Google Search Console
+
+- `googlee4147e928b5ee068.html` w katalogu głównym to plik weryfikacji Search Console (14.12.2026) – **nie usuwać i nie zmieniać**, inaczej Google cofnie weryfikację.
+
 ## Deploy
 
 - Netlify, `publish = "."` (jak GoDetailer). Pliki robocze (`CLAUDE.md`, `PODMIEN.md`) blokowane 404 w `netlify.toml`.
