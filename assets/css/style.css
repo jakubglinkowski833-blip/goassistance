@@ -1502,11 +1502,11 @@ tr:hover td { background: rgba(243,243,240,0.7); }
   position: absolute;
   top: 0; bottom: 0;
   left: -10%; right: -75%;   /* kontr-skos przesuwa górę w lewo – zapas po prawej, by zdjęcie kryło cały skos */
-  background: url('../../images/placeholders/hero-parking-podziemny-zolte-pasy.webp') 55% center / cover no-repeat;
+  background: url('../../images/placeholders/hero-garaz-podziemny.webp') 50% 60% / cover no-repeat;
   transform: skewX(calc(var(--skew) * -1));
   transform-origin: bottom left;
 }
-.hero__title { font-size: clamp(1.9rem, 4.3vw, 3.1rem); }
+.hero__title { font-size: clamp(1.75rem, 3.7vw, 2.75rem); }
 .hero__content { max-width: 600px; }
 
 /* duży przycisk „Zadzwoń” (hero, podstrony) */
@@ -1545,6 +1545,7 @@ tr:hover td { background: rgba(243,243,240,0.7); }
 .pkg-card.featured .svc-note, .pkg-card.featured .pkg-card__desc { color: rgba(255,255,255,0.72); }
 .pkg-card.featured .svc-note strong { color: #fff; }
 .packages-preview--6 .pkg-card { padding: 30px 26px 26px; }   /* 6 usług: 3 + 3 */
+.packages-preview--6 .pkg-card > .btn { margin-top: auto; }   /* przyciski „Zadzwoń” w jednym rzędzie na dole kart */
 .pkg-card .btn svg { width: 18px; height: 18px; fill: currentColor; }
 
 /* FAQ – rozwijane pytania */

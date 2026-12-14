@@ -20,7 +20,7 @@ Get-ChildItem *.html | ForEach-Object {
 ## Bezpieczeństwo
 
 - Adres e-mail do zgłoszeń (Gmail) nie może być w HTML ani JS – formularz idzie przez Web3Forms (klucz w `kontakt.html`).
-  Wyjątek: adres kontaktowy administratora danych w polityce/regulaminie ([EMAIL]) – decyzja Kuby 11.12.2026.
+  Wyjątek: adres kontaktowy administratora danych w polityce/regulaminie (jakubglinkowski833@gmail.com, wpisany 13.12.2026) – decyzja Kuby 11.12.2026.
 
 ## Struktura
 
@@ -56,6 +56,7 @@ Get-ChildItem *.html | ForEach-Object {
   miejsca „na ciasne osiedla oraz do garaży podziemnych i wielopoziomowych”, „dojazd jest wliczony w cenę”.
 - Zgoda w formularzu jak w GoDetailer: „Akceptuję regulamin i wyrażam zgodę na przetwarzanie… polityką prywatności GoAssistance” (pole `rodo` + `rodo_zgoda`).
 - Ceny (13.12.2026): odpalanie od 100 zł, dowóz paliwa od 150 zł + koszt paliwa, otwieranie od 180 zł, wymiana koła od 120 zł, wymiana żarówki od 70 zł, wymiana akumulatora od 130 zł + cena akumulatora (usługa potwierdzona 13.12.2026). Te same ceny są w grafikach (`Desktop\Go Group\GoAssistance\grafiki meta\_szablon\content.json`) – zmieniając je, popraw oba miejsca.
+- Płatność: gotówka, karta, BLIK, przelew (po wykonaniu usługi).
 - Cena: jedna cena za usługę, bez osobnej opłaty za dojazd. Odpalanie: do 5 prób w cenie. Paliwo: do 10 l. Otwieranie: bezinwazyjne. Bez ładowania EV.
 - Doliczamy tylko: koszt paliwa wg potwierdzenia ze stacji (dowóz paliwa) i cenę akumulatora (wymiana akumulatora) – ceny w danych usług `price`/`opt`.
   Odwołanie po wyjeździe (lub brak auta i klienta przez 15 minut): 70% ustalonej ceny. Sytuacja inna niż opisana przez telefon

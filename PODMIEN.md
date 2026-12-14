@@ -17,12 +17,7 @@ Domena: **goassistance.pl** (kupiona 13.12.2026 w cyber_Folks) – wpisana we ws
 Ceny (13.12.2026): odpalanie **od 100 zł**, dowóz paliwa **od 150 zł + koszt paliwa**, otwieranie **od 180 zł**, wymiana koła **od 120 zł**, wymiana żarówki **od 70 zł**, wymiana akumulatora **od 130 zł + cena akumulatora** (usługa potwierdzona 13.12.2026).
 W regulaminie i polityce: **Jakub Glinkowski** (jak w regulaminie GoDetailer), daty 13.12.2026.
 
-Zostało (wyszukaj w folderze – VS Code: Ctrl+Shift+F):
-
-| Placeholder | Gdzie | Co wpisać |
-|---|---|---|
-| `[ADRES]` | regulamin (§ 1, § 9, § 10), polityka pkt 1 | adres do korespondencji i reklamacji (dla konsumentów to wymagana informacja) |
-| `[EMAIL]` | regulamin (§ 1, § 9, § 10), polityka (pkt 1 i 6) | e-mail do spraw danych, reklamacji i odstąpienia. W GoDetailer zasada „żadnego e-maila na stronie” (spam) – rozważ osobny adres |
+Adres i e-mail (13.12.2026): **ul. Galicyjska 86, 32-447 Siepraw**, **jakubglinkowski833@gmail.com** – wpisane w regulaminie (§ 1, § 9, § 10) i polityce (pkt 1 i 6). Na stronie nie zostały już żadne placeholdery w nawiasach.
 
 ---
 
@@ -44,18 +39,19 @@ Daty (13.12.2026) zmień na dzień publikacji.
 
 ## 3. Zdjęcia tymczasowe (`images/placeholders/`)
 
-Wszystkie z **Unsplash** (licencja Unsplash – darmowe użycie komercyjne, podpis nie jest wymagany). Sprawdzone: bez widocznych logo innych firm.
-Podmieniając, zapisz swoje zdjęcie pod **tą samą nazwą** (`.webp`, ok. 1600 px szer. dla hero, 900 px dla galerii) albo zmień ścieżkę w HTML/CSS.
+Od 14.12.2026 na stronie głównej są **zdjęcia przesłane przez Kubę** (wcześniejsze z Unsplash usunięte).
+**Źródło i licencja tych zdjęć nie są znane** – przed publikacją sprawdź, skąd pochodzą (stock, AI, cudza strona?) i czy wolno ich użyć komercyjnie, albo podmień na własne.
+Podmieniając, zapisz swoje zdjęcie pod **tą samą nazwą** (`.webp`) albo zmień ścieżkę w HTML/CSS.
 
-| Plik | Gdzie użyty | Jakie ujęcie zrobić na podmianę | Źródło (autor) |
+| Plik | Gdzie użyty | Uwagi | Jakie ujęcie zrobić na podmianę |
 |---|---|---|---|
-| `hero-parking-podziemny-zolte-pasy.webp` | strona główna, hero (zdjęcie w skosie po prawej) – ścieżka w `style.css` (`.hero__photo::before`) | **Wasze auto GoAssistance w garażu podziemnym** krakowskiego osiedla, kadr pionowy lub środek kadru na aucie (skos przycina boki); najlepiej z odpalaniem/boosterem w kadrze, bez tablic i twarzy | [Sven Mieke](https://unsplash.com/photos/yellow-and-black-stripe-floor-lOgR82HSQKM) |
-| `galeria-wjazd-do-garazu-podziemnego.webp` | strona główna, galeria „Pomagamy tam, gdzie stoi Twoje auto” – 1. zdjęcie | wasze auto zjeżdżające rampą do garażu podziemnego (widać, że osobówka się mieści) | [KC Shum](https://unsplash.com/photos/an-empty-parking-garage-with-a-ramp-leading-up-to-it-4or9wfgs9Tg) |
-| `galeria-garaz-podziemny.webp` | galeria – 2. zdjęcie | interwencja w garażu podziemnym: wasze auto obok auta klienta, otwarta maska, lampa | [Finn IJspeert](https://unsplash.com/photos/a-parking-garage-filled-with-lots-of-parked-cars-ukkNAM7doI0) |
-| `galeria-odpalanie-kable-rozruchowe.webp` | galeria – 3. zdjęcie | booster/kable podłączone do akumulatora, zbliżenie (bez logo producenta auta/boostera) | [Daniel @ bestjumpstarterreview.com](https://unsplash.com/photos/black-and-brown-handle-hand-tool-ovGrEUgrkyE) |
-| `galeria-kanister-z-paliwem.webp` | galeria – 4. zdjęcie | wasz kanister przy wlewie paliwa auta klienta | [Andreas Jørnvil](https://unsplash.com/photos/yellow-diesel-jerrycan-on-autumn-leaves-uM1I48Wfml0) |
-| `galeria-zakladanie-kola-zapasowego.webp` | galeria – 5. zdjęcie | zakładanie dojazdówki, klucz udarowy, kamizelka/odzież z logo GoAssistance | [Erik Mclean](https://unsplash.com/photos/person-tightening-car-wheel-lug-nut-xNkqQ1jNgsc) |
-| `galeria-otwieranie-drzwi-auta.webp` | galeria – 6. zdjęcie | otwieranie drzwi auta (narzędzia do otwierania, bez pokazywania techniki w szczegółach) | [Markus Spiske](https://unsplash.com/photos/person-holding-car-door-_Prexn5cQAI) |
+| `hero-garaz-podziemny.webp` | strona główna, hero (zdjęcie w skosie) – ścieżka w `style.css` (`.hero__photo::before`) | napisy cyrylicą na słupach („СОЧИ”, „Ряд Г”) zamalowane, tablica auta rozmyta | wasze auto GoAssistance w krakowskim garażu podziemnym |
+| `galeria-odpalanie-booster.webp` | galeria – 1. | 572×1024 | odpalanie boosterem pod maską (bez logo producenta auta) |
+| `galeria-dowoz-paliwa-kanister.webp` | galeria – 2. | 960×960 | wasz kanister przy wlewie auta klienta |
+| `galeria-otwieranie-samochodu.webp` | galeria – 3. | 500×500 – mała rozdzielczość | otwieranie drzwi (poduszka, prowadnica) |
+| `galeria-wymiana-kola-noca.webp` | galeria – 4. | 720×802 | wymiana koła w kamizelce, najlepiej z logo GoAssistance |
+| `galeria-wymiana-zarowki.webp` | galeria – 5. | 547×365 – mała rozdzielczość, w kafelku 3:4 może być lekko nieostre | wymiana żarówki w reflektorze |
+| `galeria-wymiana-akumulatora.webp` | galeria – 6. | 736×552 | wyjmowanie/wkładanie akumulatora |
 
 Zdjęcia galerii są przycinane do proporcji 3:4 (pion) – rób ujęcia z ważnym elementem w środku kadru.
 Tablice rejestracyjne i twarze rozmywaj (jak w GoDetailer).
@@ -97,7 +93,7 @@ Tablice rejestracyjne i twarze rozmywaj (jak w GoDetailer).
 
 ## 7. Deploy (Netlify) – NIE publikować bez Twojej zgody
 
-1. Uzupełnij: `[ADRES]` i `[EMAIL]` (domena i ceny wpisane 13.12.2026).
+1. ~~Uzupełnij dane~~ – domena, ceny, adres i e-mail wpisane 13.12.2026.
 2. Utwórz prywatne repo na GitHubie (np. `goassistance`) i wypchnij: `git remote add origin …` → `git push -u origin main`.
 3. Netlify → Add new site → Import from GitHub → repo `goassistance`. Build command: puste, publish directory: `.` (jest w `netlify.toml`).
 4. Domena **goassistance.pl** kupiona w cyber_Folks (13.12.2026): w Netlify → Domain management dodaj ją i ustaw DNS w panelu cyber_Folks; HTTPS włączy się automatycznie.
