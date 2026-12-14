@@ -42,4 +42,18 @@
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
+  <!-- BLOG:START (generuje npm run blog – nie edytuj ręcznie) -->
+  <url>
+    <loc>https://goassistance.pl/blog/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://goassistance.pl/blog/rozladowany-akumulator/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <!-- BLOG:END -->
 </urlset>

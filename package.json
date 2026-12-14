@@ -1,0 +1,10 @@
+{
+  "name": "goassistance",
+  "private": true,
+  "description": "GoAssistance – strona statyczna. Skrypty tylko do generowania bloga (bez zależności).",
+  "scripts": {
+    "blog": "node tools/blog/build.mjs",
+    "blog:okladka": "python tools/blog/okladka.py",
+    "blog:zdjecia": "python tools/blog/zdjecia.py"
+  }
+}

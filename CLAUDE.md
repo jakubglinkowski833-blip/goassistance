@@ -71,6 +71,22 @@ Get-ChildItem *.html | ForEach-Object {
 - Mapa Google w stopce ładuje się dopiero po kliknięciu „Pokaż mapę” (`.js-map-load` w `main.js`).
 - Geolokalizacja (`contact.js`) wymaga HTTPS i `geolocation=(self)` w `Permissions-Policy` (`netlify.toml`).
 
+## Blog (`/blog/`, instrukcja: `BLOG.md`) – kopia bloga GoDetailer
+
+- Wpisy: `content/blog/*.md` (nagłówek wg `content/blog/_szablon.md`). HTML generuje `npm run blog`
+  (`tools/blog/build.mjs`, Node bez zależności) – folder `blog/` i blok `BLOG:START…BLOG:END` w `sitemap.xml`
+  są generowane: **nie edytuj ich ręcznie**. Wygenerowane pliki commitujemy.
+- Kategorie: `awaria`, `porady`. Menu, stopka i telefon bloga są kopiowane z `cennik.html` – po zmianie menu/stopki uruchom `npm run blog`.
+- Okładki wpisów: `npm run blog:okladka` (`tools/blog/okladka.py`, grafika w kolorach marki z tytułem) – dopóki nie ma własnych zdjęć.
+  Własne zdjęcia: `npm run blog:zdjecia` (tablice i twarze rozmyte). Bez stocków, AI i zdjęć z cudzych stron.
+- Treść: po polsku jako firma („my”), neutralnie płciowo wobec czytelnika, bez wymyślonych statystyk, ceny tylko linkiem do cennika.
+  Fakty o usługach zgodne ze stroną (24/7, obszar, paliwo do 10 l, 5 prób odpalania, dojazd w cenie, nie wymieniamy opon, nie holujemy).
+- SEO wpisu: jedno słowo kluczowe (tytuł, lead, adres, opis, alt), `<title>` ≤ 60, opis ≤ 155, jeden `[CTA]`, FAQ 4–6 pytań.
+- Wpis z przyszłą `data` czeka; GitHub Actions (`.github/workflows/blog-publikacja.yml`, 17:00 UTC, gałąź `main`)
+  codziennie generuje blog i commituje nowe wpisy → Netlify publikuje. **Przed pracą w repo zrób `git pull`** (automat commituje na `main`).
+  Wpisy linkują tylko do wcześniej opublikowanych wpisów (generator to sprawdza).
+- Harmonogram startowy: 10 wpisów 14–23.12.2026 (codziennie jeden).
+
 ## Podgląd lokalny
 
 - `python -m http.server` pozwala przeglądarce trzymać stare HTML w pamięci – po zmianach widać starą wersję.

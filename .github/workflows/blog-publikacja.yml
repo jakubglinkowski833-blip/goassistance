@@ -1,0 +1,46 @@
+# Codzienna publikacja zaplanowanych wpisów bloga (kopia automatu z GoDetailer).
+# Wpis z datą z przyszłości (pole „data” w content/blog/*.md) generator pomija.
+# Raz dziennie automat uruchamia generator – wpisy z dzisiejszą datą trafiają na stronę,
+# zmiany w blog/ i sitemap.xml są commitowane na main, a Netlify publikuje je sam.
+#
+# Uwaga: GitHub uruchamia zaplanowane workflow tylko z domyślnej gałęzi (main).
+name: Blog – publikacja wpisów
+
+on:
+  schedule:
+    # 17:00 UTC = 18:00 w Polsce zimą (CET). Latem (CEST) to 19:00 – cron GitHuba nie zna stref czasowych.
+    # GitHub potrafi opóźnić zaplanowane uruchomienie o kilka–kilkanaście minut.
+    - cron: "0 17 * * *"
+  workflow_dispatch: # ręczne uruchomienie: zakładka Actions → „Blog – publikacja wpisów” → Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-publikacja
+  cancel-in-progress: false
+
+jobs:
+  publikacja:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Generowanie bloga
+        run: node tools/blog/build.mjs
+
+      - name: Commit i push (jeśli są zmiany)
+        run: |
+          git add -A blog sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Brak nowych wpisów na dziś."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Blog: publikacja wpisu $(TZ=Europe/Warsaw date +%F)"
+          git push
